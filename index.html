@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>뜯어보니 · 영상 속 살림템 번호 모음</title>
+<meta name="description" content="뜯어보니 영상에서 소개한 살림템을 번호 순서대로 모아 둔 페이지입니다. 번호를 누르면 쿠팡에서 상품을 볼 수 있어요.">
+<meta property="og:title" content="뜯어보니 · 영상 속 살림템 번호 모음">
+<meta property="og:description" content="영상에서 알려 드린 살림템, 번호만 확인하세요.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --card:#FFFFFF;
+    --ink:#1F2937;
+    --muted:#6B7280;
+    --line:#ECE7DE;
+    --green:#2B5B4E;
+    --green-deep:#234C41;
+    --green-soft:#E4EEE9;
+    --coral:#D96B43;
+    --coral-soft:#FBEAE2;
+    --coral-deep:#B5512C;
+    --ink-soft:#E9EDF1;
+    --tap:52px;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .topbar{
+    height:4px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green) 58%,var(--coral) 100%);
+  }
+  .page{
+    max-width:480px;
+    margin:0 auto;
+    padding:0 18px 40px;
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:28px 2px 16px;}
+  .kicker{
+    margin:0 0 10px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2em;
+    color:var(--coral);
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 10px;
+  }
+  .brand-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;height:30px;
+    border-radius:9px;
+    background:var(--green);
+    color:#F8F5EF;
+    font-size:15px;
+    font-weight:800;
+    line-height:1;
+    flex:none;
+  }
+  .brand{
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .brand-dot{
+    width:3px;height:3px;border-radius:50%;
+    background:var(--coral);
+    flex:none;
+  }
+  .brand-sub{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--muted);
+    letter-spacing:.01em;
+  }
+  h1{
+    margin:0;
+    font-size:30px;
+    line-height:1.28;
+    font-weight:800;
+    letter-spacing:-.025em;
+    color:var(--ink);
+  }
+  .lede{
+    margin:12px 0 0;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  .hero-rule{
+    height:1px;
+    background:var(--line);
+    margin:20px 0 16px;
+  }
+
+  /* ---------- Disclosure ---------- */
+  .disclosure{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    background:#FFF5EF;
+    border:1px solid #F3D8C9;
+    border-radius:14px;
+    padding:12px 14px;
+    margin:0 0 18px;
+  }
+  .disclosure svg{
+    flex:none;
+    width:18px;height:18px;
+    margin-top:1px;
+    color:var(--coral);
+  }
+  .disclosure-title{
+    display:block;
+    font-size:12px;
+    font-weight:800;
+    color:var(--coral-deep);
+    letter-spacing:.02em;
+    margin:0 0 2px;
+  }
+  .disclosure p{
+    margin:0;
+    font-size:12.5px;
+    line-height:1.55;
+    color:#6F4634;
+    word-break:keep-all;
+  }
+
+  /* ---------- Controls ---------- */
+  .search{
+    position:relative;
+    display:block;
+  }
+  .search svg{
+    position:absolute;
+    left:16px;top:50%;
+    transform:translateY(-50%);
+    width:18px;height:18px;
+    color:#9AA1AB;
+    pointer-events:none;
+  }
+  .search input{
+    width:100%;
+    min-height:var(--tap);
+    padding:0 16px 0 44px;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    background:#FFFFFF;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:15px;
+    line-height:1.2;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;}
+  .search input::placeholder{color:#9AA1AB;}
+  .search input:focus{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(43,91,78,.15);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0 0;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:var(--tap);
+    padding:0 15px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:#FFFFFF;
+    color:#4B5563;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    line-height:1;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip:hover{border-color:#CFC8BB;}
+  .chip[aria-pressed="true"]{
+    background:var(--green);
+    border-color:var(--green);
+    color:#FAF9F6;
+  }
+  .chip:focus-visible,
+  .buy:focus-visible,
+  .channel:focus-visible,
+  .reset:focus-visible{
+    outline:3px solid rgba(217,107,67,.55);
+    outline-offset:2px;
+  }
+  .count-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:16px 2px 10px;
+  }
+  .count{
+    margin:0;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--muted);
+    letter-spacing:.01em;
+  }
+  .count-mark{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:#A8A29E;
+  }
+
+  /* ---------- Cards ---------- */
+  .list{
+    display:grid;
+    gap:12px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:0 1px 2px rgba(31,41,55,.03),0 12px 26px -18px rgba(31,41,55,.18);
+  }
+  .card[hidden]{display:none;}
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .num{
+    flex:0 0 54px;
+    width:54px;height:54px;
+    border-radius:15px;
+    background:var(--green);
+    color:#F8F5EF;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:.01em;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);
+  }
+  .card-head{flex:1;min-width:0;}
+  .cat{
+    display:inline-block;
+    margin:0 0 6px;
+    padding:3px 8px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.4;
+  }
+  .cat-coral{background:var(--coral-soft);color:var(--coral-deep);}
+  .cat-green{background:var(--green-soft);color:#245647;}
+  .cat-ink{background:var(--ink-soft);color:#334155;}
+  .name{
+    margin:0;
+    font-size:17px;
+    line-height:1.38;
+    font-weight:700;
+    letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  .vids{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:10px 0 0;
+  }
+  .vid{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 9px;
+    border-radius:8px;
+    background:#F6F3ED;
+    color:#6B7280;
+    font-size:12px;
+    font-weight:500;
+    line-height:1.5;
+  }
+  .vid svg{
+    flex:none;
+    width:8px;height:9px;
+    color:var(--coral);
+  }
+  .buy{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:var(--tap);
+    margin-top:14px;
+    border-radius:14px;
+    background:var(--green);
+    color:#FFFFFF;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    text-decoration:none;
+    transition:background .15s,transform .08s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .buy .arrow{
+    color:#F7D9C9;
+    font-size:16px;
+    line-height:1;
+  }
+  .buy:hover{background:var(--green-deep);}
+  .buy:active{transform:scale(.985);}
+
+  /* ---------- Empty ---------- */
+  .empty{
+    margin-top:12px;
+    padding:34px 16px;
+    background:#FFFFFF;
+    border:1px dashed #D9D2C6;
+    border-radius:var(--radius);
+    text-align:center;
+  }
+  .empty[hidden]{display:none;}
+  .empty-title{
+    margin:0 0 4px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .empty-sub{
+    margin:0 0 16px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .reset{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:var(--tap);
+    padding:0 20px;
+    border:0;
+    border-radius:12px;
+    background:var(--green);
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer{margin-top:28px;}
+  .footer-rule{
+    height:1px;
+    background:var(--line);
+    margin:0 0 18px;
+  }
+  .channel{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:60px;
+    padding:10px 16px;
+    border-radius:16px;
+    background:var(--ink);
+    color:#FAF9F6;
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .channel .ch-icon{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--coral);
+    color:#FFFFFF;
+  }
+  .channel .ch-icon svg{width:14px;height:14px;}
+  .channel .ch-text{flex:1;min-width:0;}
+  .channel .ch-small{
+    display:block;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:#AEB7C4;
+    margin-bottom:1px;
+  }
+  .channel .ch-label{
+    display:block;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .channel .arrow{
+    flex:none;
+    color:#F3B79E;
+    font-size:18px;
+    line-height:1;
+  }
+  .fine{
+    margin:16px 2px 0;
+    font-size:11.5px;
+    line-height:1.7;
+    color:#8A9099;
+  }
+  .fine .disclosure-mini{
+    display:block;
+    margin-top:6px;
+    color:#9A8C82;
+  }
+  .copy{
+    margin:14px 2px 0;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.08em;
+    color:#A8A29E;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"></div>
+<main class="page">
+
+  <header class="hero">
+    <p class="kicker">SALIMTEM INDEX · 01–09</p>
+    <div class="brand-row">
+      <span class="brand-mark" aria-hidden="true">뜯</span>
+      <span class="brand">뜯어보니</span>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-sub">살림템 번호판</span>
+    </div>
+    <h1>영상 속 살림템 번호 모음</h1>
+    <p class="lede">영상에서 알려 드린 살림템을 번호 순서대로 모았어요. 기억나는 번호를 찾아 누르면 쿠팡으로 바로 넘어갑니다.</p>
+  </header>
+
+  <div class="hero-rule" aria-hidden="true"></div>
+
+  <aside class="disclosure" aria-label="파트너스 활동 안내">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    <div>
+      <strong class="disclosure-title">꼭 확인해 주세요</strong>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </aside>
+
+  <section aria-label="살림템 검색과 분류">
+    <label class="search">
+      <span class="sr-only">상품명이나 영상 이름으로 검색</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·영상으로 찾아보기 (예: 뽁뽁이)">
+    </label>
+    <div class="chips" role="group" aria-label="카테고리 고르기">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">전체</button>
+      <button type="button" class="chip" data-cat="winter" aria-pressed="false">겨울·한파</button>
+      <button type="button" class="chip" data-cat="humid" aria-pressed="false">가습·청소</button>
+      <button type="button" class="chip" data-cat="car" aria-pressed="false">자동차</button>
+      <button type="button" class="chip" data-cat="kitchen" aria-pressed="false">주방·냉장고</button>
+      <button type="button" class="chip" data-cat="oral" aria-pressed="false">구강</button>
+    </div>
+    <div class="count-row">
+      <p class="count" id="count" aria-live="polite">총 9개</p>
+      <span class="count-mark" aria-hidden="true">NO. 01 — 09</span>
+    </div>
+  </section>
+
+  <section class="list" id="list" aria-label="살림템 번호 목록">
+
+    <article class="card" data-cat="winter" data-keywords="창문 뽁뽁이 단열 에어캡 겨울 한파 결로 총정리 ep04">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="card-head">
+          <span class="cat cat-coral">겨울·한파</span>
+          <h2 class="name"><span class="sr-only">1번 </span>창문 뽁뽁이 (단열 에어캡)</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>ep04 · 한파·결로 총정리</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2bt3D0x2" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="car" data-keywords="차량용 김서림 방지제 자동차 성에 유리 v22">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="card-head">
+          <span class="cat cat-ink">자동차</span>
+          <h2 class="name"><span class="sr-only">2번 </span>차량용 김서림 방지제 ①</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v22 · 자동차 성에</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2gBlcGtM" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="car" data-keywords="차량용 김서림 방지제 자동차 성에 유리 v22">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="card-head">
+          <span class="cat cat-ink">자동차</span>
+          <h2 class="name"><span class="sr-only">3번 </span>차량용 김서림 방지제 ②</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v22 · 자동차 성에</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2jMmOvxA" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="car" data-keywords="성에 제거 스크래퍼 자동차 유리 v22">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="card-head">
+          <span class="cat cat-ink">자동차</span>
+          <h2 class="name"><span class="sr-only">4번 </span>성에 제거 스크래퍼</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v22 · 자동차 성에</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2mAlTXH2" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="humid" data-keywords="구연산 가습기 정수기 물 세척 청소 v17">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">05</span>
+        <div class="card-head">
+          <span class="cat cat-green">가습·청소</span>
+          <h2 class="name"><span class="sr-only">5번 </span>구연산</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v17 · 가습기 정수기 물</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2qyuQfqC" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="humid" data-keywords="과탄산소다 가습기 정수기 물 세척 청소 v17">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">06</span>
+        <div class="card-head">
+          <span class="cat cat-green">가습·청소</span>
+          <h2 class="name"><span class="sr-only">6번 </span>과탄산소다</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v17 · 가습기 정수기 물</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2sjfLsjc" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="kitchen" data-keywords="냉장고 탈취제 냄새 주방 겨울 냉장고 온도 v23">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">07</span>
+        <div class="card-head">
+          <span class="cat cat-green">주방·냉장고</span>
+          <h2 class="name"><span class="sr-only">7번 </span>냉장고 탈취제</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v23 · 겨울 냉장고 온도</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2vHHDaKa" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="kitchen" data-keywords="밀폐용기 귤 딸기 보관 주방 v21 v23 겨울 냉장고 온도">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">08</span>
+        <div class="card-head">
+          <span class="cat cat-green">주방·냉장고</span>
+          <h2 class="name"><span class="sr-only">8번 </span>밀폐용기</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v21 · 귤·딸기</span>
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v23 · 겨울 냉장고 온도</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2ye0eRps" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+    <article class="card" data-cat="oral" data-keywords="고불소 치약 1450ppm 양치 헹굼 불소 구강 v18">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">09</span>
+        <div class="card-head">
+          <span class="cat cat-coral">구강</span>
+          <h2 class="name"><span class="sr-only">9번 </span>고불소 치약 1450ppm</h2>
+          <div class="vids">
+            <span class="vid"><svg viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>v18 · 양치 후 헹굼</span>
+          </div>
+        </div>
+      </div>
+      <a class="buy" href="https://link.coupang.com/a/jV2CDLmuZg" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (새 창에서 열림)</span></a>
+    </article>
+
+  </section>
+
+  <div class="empty" id="empty" hidden>
+    <p class="empty-title">찾는 살림템이 없어요</p>
+    <p class="empty-sub">다른 단어로 검색하거나 번호로 찾아보세요. (예: 뽁뽁이, 치약)</p>
+    <button type="button" class="reset" id="reset">전체 9개 다시 보기</button>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <a class="channel" href="https://www.youtube.com/@tteudeoboni_log" target="_blank" rel="noopener">
+      <span class="ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="ch-text">
+        <span class="ch-small">YOUTUBE</span>
+        <span class="ch-label">뜯어보니 유튜브 채널 바로가기</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="fine">
+      새 살림템은 이 페이지에 차곡차곡 추가됩니다. 상품 가격과 재고, 배송 정보는 쿠팡에서 확인해 주세요.
+      <span class="disclosure-mini">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+    </p>
+    <p class="copy">© 2027 뜯어보니</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('search');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var reset = document.getElementById('reset');
+  var total = cards.length;
+  var state = { cat: 'all' };
+
+  function normalize(value) {
+    return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function apply() {
+    var q = normalize(input.value);
+    var tokens = q ? q.split(' ').filter(Boolean) : [];
+    var shown = 0;
+
+    cards.forEach(function (card) {
+      var okCat = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+      var hay = normalize(card.getAttribute('data-keywords') || '');
+      var okQuery = tokens.every(function (token) { return hay.indexOf(token) !== -1; });
+      if (okCat && okQuery) {
+        card.removeAttribute('hidden');
+        shown += 1;
+      } else {
+        card.setAttribute('hidden', '');
+      }
+    });
+
+    empty.hidden = shown !== 0;
+    count.textContent = (state.cat === 'all' && !q) ? '총 ' + total + '개' : total + '개 중 ' + shown + '개';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.cat = chip.getAttribute('data-cat');
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+
+  input.addEventListener('input', apply);
+
+  reset.addEventListener('click', function () {
+    state.cat = 'all';
+    input.value = '';
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'all' ? 'true' : 'false');
+    });
+    apply();
+    input.focus();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
